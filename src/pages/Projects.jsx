@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Camera, Gift, HeartHandshake, Scissors } from 'lucide-react';
+import { Camera, ChessKnight, Gift, HeartHandshake, Scissors } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { featuredProjects } from '../data/projects';
 import { ExternalIcon } from '../components/common/Icons';
@@ -10,6 +10,7 @@ const ICONS = {
   thediones: HeartHandshake,
   'neyaura-photography': Camera,
   'cadeaux-douceurs': Gift,
+  'cavalier-bleu': ChessKnight,
 };
 
 function Projects() {
@@ -26,8 +27,8 @@ function Projects() {
         </h1>
         <p className="mt-5 text-lg md:text-xl text-mist max-w-[52ch] lg:max-w-none">{t('hero_sub')}</p>
 
-        <div className="mt-10 grid lg:grid-cols-12 gap-x-12 lg:items-start">
-          <ul className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-x-8 gap-y-12 lg:gap-y-2 lg:-ml-5">
+        <div className="mt-10 lg:mt-8 grid lg:grid-cols-12 gap-x-12 lg:items-start">
+          <ul className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-x-8 gap-y-12 lg:gap-y-1 lg:-ml-5">
             {featuredProjects.map((p) => {
               const isActive = p.id === activeId;
               const Icon = ICONS[p.id];
@@ -36,7 +37,7 @@ function Projects() {
                   key={p.id}
                   onMouseEnter={() => setActiveId(p.id)}
                   onFocus={() => setActiveId(p.id)}
-                  className={`lg:rounded-xl lg:px-5 lg:py-4 lg:ring-1 lg:ring-inset transition duration-300 ${
+                  className={`lg:rounded-xl lg:px-5 lg:py-2.5 lg:ring-1 lg:ring-inset transition duration-300 ${
                     isActive ? 'lg:bg-white/10 lg:ring-white/20' : 'lg:ring-transparent'
                   }`}
                 >
@@ -45,7 +46,7 @@ function Projects() {
                     <img src={p.desktopImage} alt="" width="1200" height="750" className="w-full h-auto rounded-lg shadow-screen ring-1 ring-white/15" />
                   </a>
                   <h2 className="text-2xl leading-tight">{p.title}</h2>
-                  <div className="mt-2 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                  <div className="mt-2 lg:mt-1 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                     <p className="text-mist">
                       <span className="flex items-center gap-2">
                         {Icon && <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />}
