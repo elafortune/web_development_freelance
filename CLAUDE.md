@@ -15,13 +15,16 @@ npm run lint         # Run ESLint
 
 ## Project Overview
 
-**Freelance web-developer portfolio / landing page** (lafortconseil) that sells websites to small local businesses. Goal: convert visitors into "free mockup" requests (WhatsApp/email).
+**Freelance web-developer portfolio / landing page** (lafortconseil) that sells websites to small local businesses.
 
-- Single page, sections in order: Hero, Marquee (trades), Projects, Process, Offer (pricing), Testimonials, About, Faq, Contact (mockup form)
+- Goal: showcase links to live client sites and collect consultation requests
+- Single page, sections in order: Projects (hero + client site links), Services (quote-style checklist), Contact (consultation form)
+- Services ticked in Services are shared with the Contact form (state in `App.jsx`)
 - FR/EN via `LanguageContext` + `src/data/translations.js` (`t(key, vars)` fills `{placeholders}`, `{delay}` comes from `src/data/offer.js`)
-- Prices/commitments live in `src/data/offer.js`; client projects + screenshots in `src/data/projects.js` / `public/images/projects/*.webp`
-- Mobile sticky CTA (`StickyCta`), no backend: the form opens WhatsApp with a prefilled message
-- Playful "paper & stickers" design: thick ink borders, hard shadows, handwritten accents, little text
+- Client projects live in `src/data/projects.js`, screenshots in `public/images/projects/*.webp` (1200x750 desktop)
+- No backend: the form opens WhatsApp or the mail client with a prefilled message
+- Sober, senior design with depth: navy hero lit by the active site's colour (`glow` in `projects.js`), layered shadows, one blue accent
+- `**word**` in translations is rendered as a highlighted keyword (`RichText.jsx`); icons come from `lucide-react`, brand logos and flags from `Icons.jsx`
 
 ## Project Architecture
 
@@ -48,14 +51,10 @@ npm run lint         # Run ESLint
 │   │   ├── skills/          # Skills-specific (SkillCategory)
 │   │   └── about/           # About-specific (Timeline)
 │   ├── pages/               # Main sections (not routes)
-│   │   ├── Hero.jsx         # Landing section
-│   │   ├── Projects.jsx     # Projects showcase with filtering
-│   │   ├── Skills.jsx       # Skills by category
-│   │   ├── About.jsx        # Bio, timeline, certifications
-│   │   └── Contact.jsx      # Contact information
+│   │   ├── Projects.jsx     # Hero + client site links
+│   │   ├── Services.jsx     # Quote-style services checklist
+│   │   └── Contact.jsx      # Consultation form
 │   ├── hooks/               # Custom React hooks
-│   │   ├── useScrollSpy.js  # Track active section
-│   │   ├── useSmoothScroll.js # Smooth scroll to sections
 │   │   ├── useIntersectionObserver.js # Detect viewport intersection
 │   │   └── useFilter.js     # Filter items by category
 │   ├── data/                # Static data files
@@ -83,8 +82,7 @@ npm run lint         # Run ESLint
 
 **Navigation Model**:
 - Single-page with scroll-based navigation
-- `useScrollSpy` hook tracks active section
-- `useSmoothScroll` hook handles smooth scrolling
+- Plain anchor links, smooth scrolling and header offset set in `src/index.css`
 - No React Router needed
 
 **Data Flow**:
@@ -180,11 +178,9 @@ npm run lint         # Run ESLint
 ## Styling Guidelines
 
 ### Design system (tailwind.config.js + src/index.css)
-- **Colors**: `paper` (background), `ink` (text/borders), accents `tomato`, `lemon`, `mint`, `lilac`, `sky` (each has a `-light` variant)
-- **Fonts**: `font-display` (Bricolage Grotesque, headings), `font-sans` (Plus Jakarta Sans), `font-hand` (Caveat, handwritten notes)
-- **Components**: `.btn-primary` (lemon), `.btn-tomato`, `.btn-white`, `.btn-whatsapp`, `.card`, `.sticker`, `.eyebrow`, `.section-title`
-- **Shadows**: `shadow-brutal`, `shadow-brutal-sm`, `shadow-brutal-lg` (hard offset shadows)
-- Reusable visuals: `components/common/Frames.jsx` (BrowserFrame, PhoneFrame, Polaroid), `Doodles.jsx` (Underline, HandArrow, SpinBadge, Stars, WhatsAppIcon), `Reveal.jsx` (scroll fade-in)
+- **Colors**: white background, `navy` (text, `navy-soft` for secondary), `studio` (grey section background), `line` (borders), `royal` (single accent)
+- **Font**: `font-sans` (Mona Sans, slightly expanded for headings)
+- **Components**: `.btn-primary`, `.btn-secondary`, `.btn-light` (on dark), `.bg-depth`, `.marker`, `.icon-tile`, `.section-title`, `.container-page`, `.link`
 - Don't build Tailwind class names dynamically (`bg-${color}`): use a lookup object with full class names
 
 ### Responsive Patterns
@@ -200,8 +196,7 @@ npm run lint         # Run ESLint
 ```
 
 ### Animations
-- Components use `useIntersectionObserver` for fade-in on scroll
-- Custom animations in `index.css`: `animate-fadeIn`, `animate-slideInLeft`, etc.
+- No scroll-triggered entrances; motion only answers user actions (site preview cross-fade)
 - Transitions on interactive elements: `transition-colors duration-300`
 
 ## Common Tasks
@@ -234,7 +229,7 @@ npm run preview         # Preview production build locally
 
 ### Navigation Not Working
 - Verify section IDs match `NAV_LINKS` in `constants.js`
-- Check `SCROLL_OFFSET` value if sections are misaligned
+- Check `scroll-padding-top` in `src/index.css` if sections are misaligned
 
 ### Images Not Loading
 - Images must be in `public/images/`

@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { translations } from '../data/translations';
 import { offer } from '../data/offer';
 
@@ -16,6 +16,9 @@ const fill = (value, vars) => {
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState('FR');
+  useEffect(() => {
+    document.documentElement.lang = lang.toLowerCase();
+  }, [lang]);
   const t = (key, vars = {}) =>
     fill(translations[lang]?.[key] ?? translations.FR?.[key] ?? key, { delay: offer.mockupDelay, ...vars });
   const toggleLang = () => setLang((l) => (l === 'FR' ? 'EN' : 'FR'));

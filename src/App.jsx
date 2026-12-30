@@ -1,37 +1,26 @@
-import './App.css'
+import { useState } from 'react'
 import { LanguageProvider } from './context/LanguageContext'
 import Navigation from './components/layout/Navigation'
 import Footer from './components/layout/Footer'
-import Marquee from './components/common/Marquee'
-import StickyCta from './components/common/StickyCta'
-import Hero from './pages/Hero'
 import Projects from './pages/Projects'
-import Process from './pages/Process'
-import Offer from './pages/Offer'
-import Testimonials from './pages/Testimonials'
-import About from './pages/About'
-import Faq from './pages/Faq'
+import Services from './pages/Services'
 import Contact from './pages/Contact'
 
 function App() {
+  // Postes cochés dans les prestations, repris dans la demande de consultation
+  const [selected, setSelected] = useState([])
+  const toggleService = (id) =>
+    setSelected((prev) => (prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]))
+
   return (
     <LanguageProvider>
-      <div className="min-h-screen overflow-x-clip">
-        <Navigation />
-        <main>
-          <Hero />
-          <Marquee />
-          <Projects />
-          <Process />
-          <Offer />
-          <Testimonials />
-          <About />
-          <Faq />
-          <Contact />
-        </main>
-        <Footer />
-        <StickyCta />
-      </div>
+      <Navigation />
+      <main>
+        <Projects />
+        <Services selected={selected} onToggle={toggleService} />
+        <Contact selected={selected} onToggle={toggleService} />
+      </main>
+      <Footer />
     </LanguageProvider>
   )
 }

@@ -1,25 +1,22 @@
 import { legal } from '../data/legal'
 
 const Block = ({ title, children }) => (
-  <section className="card p-6 md:p-8">
+  <section className="py-8 border-t border-line">
     <h2 className="text-2xl mb-3">{title}</h2>
-    <div className="space-y-2 text-ink-soft leading-relaxed">{children}</div>
+    <div className="space-y-2 text-navy-soft leading-relaxed">{children}</div>
   </section>
 )
 
 function LegalPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-20">
-      <a href="/" className="font-display font-extrabold text-2xl">
-        lafortconseil<span className="text-tomato">.</span>
-      </a>
-      <p className="eyebrow mt-10">le côté sérieux</p>
-      <h1 className="section-title mt-1 mb-10">Mentions légales</h1>
+      <a href="/" className="font-bold text-xl tracking-tight">lafortconseil</a>
+      <h1 className="section-title mt-12 mb-10">Mentions légales</h1>
 
-      <div className="space-y-6">
+      <div>
         <Block title="Éditeur du site">
           <p>
-            <strong className="text-ink">{legal.owner}</strong> — {legal.tradeName} ({legal.brand})
+            <strong className="text-navy">{legal.owner}</strong> — {legal.tradeName} ({legal.brand})
           </p>
           <p>{legal.legalForm}</p>
           <p>SIRET : {legal.siret}</p>
@@ -41,7 +38,7 @@ function LegalPage() {
 
         <Block title="Données personnelles">
           <p>
-            {"Ce site n'utilise pas de cookies de suivi et ne stocke aucune donnée. Le formulaire « maquette gratuite » ouvre simplement WhatsApp ou votre messagerie avec un message prérempli : les informations ne sont transmises que si vous choisissez de l'envoyer."}
+            {"Ce site n'utilise pas de cookies de suivi et ne stocke aucune donnée. Le formulaire de demande de consultation ouvre simplement WhatsApp ou votre messagerie avec un message prérempli : les informations ne sont transmises que si vous choisissez de l'envoyer."}
           </p>
           <p>
             Les données reçues (nom, activité, coordonnées) servent uniquement à répondre à votre demande et ne sont
@@ -59,8 +56,8 @@ function LegalPage() {
         </Block>
       </div>
 
-      <p className="mt-10 text-sm text-ink-muted">Dernière mise à jour : {legal.updated}</p>
-      <a href="/" className="btn-white mt-6">← Retour au site</a>
+      <p className="mt-10 text-sm text-navy-soft">Dernière mise à jour : {legal.updated}</p>
+      <a href="/" className="btn-secondary mt-6">Retour au site</a>
     </main>
   )
 }

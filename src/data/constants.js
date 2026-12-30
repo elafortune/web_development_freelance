@@ -1,9 +1,6 @@
 export const NAV_LINKS = [
-  { id: 'home', labelKey: 'nav_home', href: '#home' },
-  { id: 'projects', labelKey: 'nav_projects', href: '#projects' },
-  { id: 'process', labelKey: 'nav_process', href: '#process' },
-  { id: 'offer', labelKey: 'nav_offer', href: '#offer' },
-  { id: 'faq', labelKey: 'nav_faq', href: '#faq' },
+  { id: 'projects', labelKey: 'nav_projects' },
+  { id: 'services', labelKey: 'nav_services' },
 ];
 
 export const ANIMATION_DURATION = { fast: 200, normal: 300, slow: 500 };

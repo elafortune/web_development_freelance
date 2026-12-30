@@ -2,57 +2,28 @@
 export default {
   content: [
     "./index.html",
+    "./mentions-legales.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-        display: ['Bricolage Grotesque', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-        hand: ['Caveat', 'cursive'],
+        sans: ['Mona Sans', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // Palette "papier & stickers"
-        paper: {
-          DEFAULT: '#FFF7EC',
-          dark: '#F6E9D6',
-        },
-        ink: {
-          DEFAULT: '#17140F',
-          soft: '#4A443B',
-          muted: '#7A7266',
-        },
-        tomato: { DEFAULT: '#FF5B3A', dark: '#E2401F', light: '#FFD9CF' },
-        lemon: { DEFAULT: '#FFD43B', light: '#FFF1B8' },
-        mint: { DEFAULT: '#3DDC97', light: '#CDF5E2' },
-        lilac: { DEFAULT: '#B79CFF', light: '#ECE4FF' },
-        sky: { DEFAULT: '#7CC6FF', light: '#DDF0FF' },
-        whatsapp: '#25D366',
+        // Palette tirée du portrait : gris studio, marine, bleu roi
+        navy: { DEFAULT: '#16243A', soft: '#4A586C', deep: '#0D1830' },
+        studio: '#ECEEF1',
+        line: { DEFAULT: '#CDD3DB', strong: '#7A8799' },
+        royal: { DEFAULT: '#1B3F94', dark: '#142F70', bright: '#3F6FE0', pale: '#DCE6FB' },
+        mist: '#B7C4DA',
       },
       boxShadow: {
-        brutal: '4px 4px 0 0 #17140F',
-        'brutal-sm': '2px 2px 0 0 #17140F',
-        'brutal-lg': '8px 8px 0 0 #17140F',
-      },
-      animation: {
-        marquee: 'marquee 30s linear infinite',
-        float: 'float 6s ease-in-out infinite',
-        wiggle: 'wiggle 2.5s ease-in-out infinite',
-        'spin-slow': 'spin 14s linear infinite',
-      },
-      keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-12px)' },
-        },
-        wiggle: {
-          '0%, 100%': { transform: 'rotate(-3deg)' },
-          '50%': { transform: 'rotate(3deg)' },
-        },
+        // Ombres en couches, teintées marine
+        soft: '0 1px 2px rgb(13 24 48 / .06), 0 4px 12px rgb(13 24 48 / .06)',
+        raised: '0 1px 2px rgb(13 24 48 / .06), 0 8px 20px -4px rgb(13 24 48 / .10), 0 32px 64px -16px rgb(13 24 48 / .18)',
+        screen: '0 2px 4px rgb(0 0 0 / .25), 0 16px 32px -8px rgb(0 0 0 / .4), 0 48px 80px -24px rgb(0 0 0 / .55)',
+        button: 'inset 0 1px 0 rgb(255 255 255 / .22), 0 1px 2px rgb(13 24 48 / .3), 0 6px 16px -4px rgb(27 63 148 / .5)',
       },
     },
   },
