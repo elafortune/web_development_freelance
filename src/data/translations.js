@@ -28,7 +28,7 @@ export const translations = {
       {
         id: 'design',
         name: 'Design',
-        items: ['Une **maquette gratuite** sous {delay}', 'Une identité visuelle fidèle à votre activité', 'Un affichage soigné sur mobile', 'Des appels à l’action bien visibles'],
+        items: ['Une **maquette gratuite** sous {delay}', 'Une identité visuelle fidèle à votre activité', 'Un **responsive design** (multi-format)\u00A0: mobile, tablette et ordinateur', 'Des appels à l’action bien visibles'],
       },
       {
         id: 'development',
@@ -97,7 +97,7 @@ export const translations = {
       {
         id: 'design',
         name: 'Design',
-        items: ['A **free mockup** within {delay}', 'A visual identity true to your business', 'A polished mobile layout', 'Calls to action that are easy to find'],
+        items: ['A **free mockup** within {delay}', 'A visual identity true to your business', 'A **responsive design** (multi-format): mobile, tablet and desktop', 'Calls to action that are easy to find'],
       },
       {
         id: 'development',

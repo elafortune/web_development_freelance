@@ -30,8 +30,8 @@ function Navigation() {
             {fr ? 'EN' : 'FR'}
           </button>
           <a href="#contact" className="btn-light !px-4">
-            <span className="sm:hidden">{t('nav_cta_short')}</span>
-            <span className="hidden sm:inline">{t('cta')}</span>
+            <span className="lg:hidden">{t('nav_cta_short')}</span>
+            <span className="hidden lg:inline">{t('cta')}</span>
           </a>
         </div>
       </nav>
